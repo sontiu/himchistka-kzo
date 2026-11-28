@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Химчистка — химчистка мебели с выездом Кызылорда</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14181f;--mute:#6b7280;--line:#e3e7ec;--acc:#1f5eff;--acc-soft:#e6edff;--acc-ink:#fff;--ok:#22c55e;--warn:#b45309;--chip:#f2f4f7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#181c24;--ink:#f1f3f7;--mute:#98a1b0;--line:#272d38;--acc:#4d82ff;--acc-soft:#1b2745;--chip:#222833;--warn:#f0a95b}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#181c24;--ink:#f1f3f7;--mute:#98a1b0;--line:#272d38;--acc:#4d82ff;--acc-soft:#1b2745;--chip:#222833;--warn:#f0a95b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 Manrope,system-ui,sans-serif}
+.app{max-width:480px;margin:0 auto;padding:12px 14px 110px}
+header{display:flex;align-items:center;gap:10px;padding:8px 2px 14px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:22px}
+header h1{font-size:18px;margin:0;font-weight:800}
+header p{margin:0;font-size:12px;color:var(--mute)}
+header p:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.hero h2{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:800}
+.hero p{margin:0 0 12px;color:var(--mute)}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:var(--chip);aspect-ratio:16/9}
+.stage svg,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{touch-action:none;cursor:grab}
+.bar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--mute)}
+.track{flex:1;height:8px;border-radius:8px;background:var(--chip);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
+h3{margin:4px 2px 10px;font-size:15px}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kind{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.kind b{display:block;font-size:16px}
+.kind span{font-size:13px;color:var(--mute)}
+.kind[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.kind[aria-pressed=true] span{color:#e1e9ff}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.price{font-size:24px;font-weight:800;white-space:nowrap}
+.sub{color:var(--mute);font-size:13px}
+.seg{display:flex;background:var(--chip);border-radius:14px;padding:4px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:10px 4px;border-radius:11px;font:inherit;font-weight:700;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin-top:8px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font:inherit;color:inherit;cursor:pointer}
+.opt i{width:28px;height:28px;border-radius:9px;background:var(--chip);display:grid;place-items:center;font-style:normal;color:#fff;flex:none}
+.opt[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc)}
+.opt[aria-pressed=true] i{background:var(--acc)}
+.opt b{display:block}.opt span{font-size:13px;color:var(--mute)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:16px;background:var(--acc);color:#fff;font:800 16px Manrope,sans-serif;cursor:pointer}
+.cta.wa{background:#1fa855}
+.cta.ghost{background:var(--chip);color:var(--ink)}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
+.dock .cta{max-width:452px;margin:0 auto}
+.fab{margin-left:auto;position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;color:var(--ink)}
+.fab em{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font:700 11px/18px Manrope;text-align:center;font-style:normal;display:none}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:10}
+.sheet-bg.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;max-height:92%;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{margin:0 0 2px;font-size:22px}
+.xbtn{float:right;width:38px;height:38px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:18px;cursor:pointer}
+.line{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--mute);font-size:12px}
+.line button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding-top:12px}
+.note{background:#fde8e8;color:#b4232a;border-radius:14px;padding:10px 12px;font-size:13px;margin-top:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .note{background:#3a1c20;color:#ff9aa0}}
+label{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px}
+input,textarea{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 14px;font:inherit}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chips.two{grid-template-columns:1fr 1fr}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;font:700 13px Manrope;cursor:pointer}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip[aria-pressed=true] small{color:#dbe6ff}
+.err{color:#d33;font-size:13px;margin-top:8px;min-height:18px}
+.done{display:none}.done.on{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true">✦</div>
+    <div><h1>Химчистка</h1><p>Оплата после результата</p></div>
+    <button class="fab" id="cartBtn" aria-label="Корзина">🛒<em id="cnt">0</em></button>
+  </header>
+
+  <section class="card hero">
+    <h2>Химчистка мебели у вас дома</h2>
+    <p>Мастер приедет с оборудованием, вы платите, когда увидите результат. Проведите пальцем по пятнам, чтобы стереть их.</p>
+    <div class="stage" id="stage">
+      <svg viewBox="0 0 320 180" aria-hidden="true">
+        <ellipse cx="160" cy="158" rx="120" ry="10" fill="currentColor" opacity=".08"/>
+        <rect x="52" y="52" width="216" height="62" rx="22" fill="#8d97a8"/>
+        <rect x="26" y="78" width="52" height="66" rx="20" fill="#7c869a"/>
+        <rect x="242" y="78" width="52" height="66" rx="20" fill="#7c869a"/>
+        <rect x="64" y="92" width="192" height="52" rx="16" fill="#a3acbc"/>
+        <path d="M128 94v50M192 94v50M128 54v38M192 54v38" stroke="#8d97a8" stroke-width="2"/>
+        <rect x="76" y="144" width="10" height="14" rx="3" fill="#4b5365"/><rect x="234" y="144" width="10" height="14" rx="3" fill="#4b5365"/>
+        <circle cx="148" cy="76" r="9" fill="#fff"/><circle cx="172" cy="76" r="9" fill="#fff"/>
+        <circle cx="149" cy="77" r="4" fill="#14181f"/><circle cx="171" cy="77" r="4" fill="#14181f"/>
+        <path d="M150 92q10 8 20 0" stroke="#14181f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <canvas id="cv" width="640" height="360" aria-label="Пятна на диване: проведите пальцем, чтобы стереть"></canvas>
+    </div>
+    <div class="bar"><span>Чистота</span><div class="track"><i id="pg"></i></div><b id="pgt">0%</b></div>
+  </section>
+
+  <h3>Выберите мебель</h3>
+  <div class="kinds" id="kinds"></div>
+
+  <section class="card" id="calc"></section>
+</div>
+
+<div class="dock"><button class="cta" id="add"></button></div>
+
+<div class="sheet-bg" id="bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh">
+  <div id="form">
+    <button class="xbtn" id="close" aria-label="Закрыть">✕</button>
+    <h2 id="sh">Куда и когда приехать?</h2>
+    <div class="sub">Оплата только после приёмки результата</div>
+    <div class="card" style="margin-top:14px">
+      <div id="lines"></div>
+      <div class="total"><span>Итого к оплате</span><span id="sum"></span></div>
+     </div>
+    <label for="nm">Ваше имя</label><input id="nm" autocomplete="name" placeholder="Как к вам обращаться">
+    <label for="ph">WhatsApp / телефон</label><input id="ph" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+    <label for="ad">Адрес выезда</label><input id="ad" autocomplete="street-address" placeholder="Улица, дом, квартира">
+    <label>Дата приезда мастера</label><div class="chips" id="dates"></div>
+    <label>Удобное окно прибытия</label><div class="chips two" id="times"></div>
+    <label for="cm">Комментарий мастеру</label><textarea id="cm" rows="2" placeholder="Например: 3 подъезд, код 245"></textarea>
+    <div class="err" id="err" role="alert"></div>
+    <button class="cta wa" id="send">Отправить заявку в WhatsApp</button>
+  </div>
+  <div class="done" id="done">
+    <button class="xbtn" id="close2" aria-label="Закрыть">✕</button>
+    <h2>Заявка отправлена</h2>
+    <div class="sub">Мастер подтвердит время в WhatsApp. Пока он едет, почистите виртуальный диван.</div>
+    <div class="card" style="margin-top:14px"><div id="receipt"></div></div>
+    <button class="cta ghost" id="again">Новый расчёт</button>
+  </div>
+</div></div>
+
+<script>
+const WA = "77067213180"; 
+const fmt = n => n.toLocaleString("ru-RU").replace(/\u00a0/g," ") + " ₸";
+const KINDS = [
+ {id:"sofa",name:"Диван",ico:"🛋️",from:"Прямой, 2–4 места",unit:"Количество мест",sizes:[["2 места",5000,60],["3 места",8000,75],["4 места",10000,90]],extra:"Включая подушки"},
+ {id:"corner",name:"Угловой",ico:"🛋️",from:"3–5 мест",unit:"Количество мест",sizes:[["3 места",10000,100],["4 места",10000,120],["5 мест",10000,140]],extra:"Включая оттоманку и подушки"},
+ {id:"chair",name:"Кресло",ico:"🪑",from:"1–2 места",unit:"Размер",sizes:[["1 место",1500],["2 места",2000,50]],extra:"Обивка и подлокотники"},
+ {id:"mat",name:"Матрас",ico:"🛏️",from:"Обе стороны",unit:"Размер",sizes:[["Односпальный",5000,50],["Двуспальный",6000,70]],extra:"Обе стороны матраса"},
+ {id:"stool",name:"Стул",ico:"💺",from:"Мягкое сиденье",unit:"Количество",sizes:[["1 шт",600,15],["4 шт",2400,50],["6 шт",3600,70]],extra:"Сиденья и спинки"}
+];
+const OPTS = [,["Сушка",0,15],];
+const TIMES = ["09:00–12:00","12:00–15:00","15:00–18:00","18:00–21:00"];
+let st = {k:0,s:0,o:new Set(),date:0,time:1}, cart = [];
+const $ = id => document.getElementById(id);
+
+let AC = null;
+function click(){
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(900, t);
+    o.frequency.exponentialRampToValueAtTime(450, t + .05);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.18, t + .005);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .07);
+    o.connect(g); g.connect(AC.destination);
+    o.start(t); o.stop(t + .08);
+  }catch(e){}
+}
+document.addEventListener("pointerdown", e => {
+  if (e.target.closest("button")) click();
+});
+
+const cur = () => {
+  const k = KINDS[st.k], s = k.sizes[st.s];
+  let p = s[1], m = s[2], names = [];
+  st.o.forEach(i => { p += OPTS[i][1]; m += OPTS[i][2]; names.push(OPTS[i][0]); });
+  return {title: k.name + " · " + s[0], price: p, min: m, names};
+};
+const dur = m => (m >= 60 ? Math.floor(m/60) + " ч " : "") + (m % 60 ? m % 60 + " мин" : "");
+
+function renderKinds(){
+  $("kinds").innerHTML = KINDS.map((k,i)=>`<button class="kind" aria-pressed="${i===st.k}" data-k="${i}"><b>${k.ico} ${k.name}</b><span>от ${fmt(k.sizes[0][1])}</span></button>`).join("");
+}
+function renderCalc(){
+  const k = KINDS[st.k], c = cur();
+  $("calc").innerHTML = `<div class="row"><div><b style="font-size:19px">${k.name}</b><div class="sub">${k.extra}</div></div>
+  <div style="text-align:right"><div class="price">${fmt(c.price)}</div><div class="sub">≈ ${dur(c.min)}</div></div></div>
+  <label style="margin-top:14px">${k.unit}</label>
+  <div class="seg">${k.sizes.map((s,i)=>`<button aria-pressed="${i===st.s}" data-s="${i}">${s[0]}</button>`).join("")}</div>
+  <label>Характер загрязнений (отметьте нужное)</label>
+  ${OPTS.map((o,i)=>`<button class="opt" aria-pressed="${st.o.has(i)}" data-o="${i}"><i>${st.o.has(i)?"✓":""}</i><div><b>${o[0]}</b><span>+${fmt(o[1])} · +${o[2]} мин</span></div></button>`).join("")}`;
+  $("add").textContent = "+ В расчёт · " + fmt(c.price);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-k],[data-s],[data-o]"); if(!b) return;
+  if(b.dataset.k!==undefined){ st.k=+b.dataset.k; st.s=0; st.o=new Set(); renderKinds(); }
+  if(b.dataset.s!==undefined) st.s=+b.dataset.s;
+  if(b.dataset.o!==undefined){ const i=+b.dataset.o; st.o.has(i)?st.o.delete(i):st.o.add(i); }
+  renderCalc();
+});
+$("add").onclick = () => { cart.push(cur()); updCart(); openSheet(); };
+
+function updCart(){ $("cnt").textContent = cart.length; $("cnt").style.display = cart.length ? "block" : "none"; }
+function days(){
+  const out=[], now=new Date(), wd=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"], lab=["Сегодня","Завтра"];
+  for(let i=0;i<4;i++){ const d=new Date(now); d.setDate(now.getDate()+i);
+    out.push({iso:d.toISOString().slice(0,10).replace(/-/g,"-"), top:lab[i]||d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0"), sub:wd[d.getDay()]+", "+d.getDate()+"."+String(d.getMonth()+1).padStart(2,"0"), d}); }
+  return out;
+}
+const DAYS = days();
+function localIso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function renderSheet(){
+  $("lines").innerHTML = cart.length ? cart.map((c,i)=>`<div class="line"><div><b>${c.title}</b><small>${c.names.join(", ")||"Без доп. услуг"}</small></div><div><b>${fmt(c.price)}</b> <button data-del="${i}" aria-label="Удалить">🗑</button></div></div>`).join("") : `<div class="sub" style="padding:10px 0">Корзина пуста. Выберите мебель и нажмите «В расчёт».</div>`;
+  $("sum").textContent = fmt(cart.reduce((a,c)=>a+c.price,0));
+  $("dates").innerHTML = DAYS.map((d,i)=>`<button class="chip" aria-pressed="${i===st.date}" data-d="${i}">${d.top}<small>${d.sub}</small></button>`).join("");
+  $("times").innerHTML = TIMES.map((t,i)=>`<button class="chip" aria-pressed="${i===st.time}" data-t="${i}">${t}</button>`).join("");
+}
+$("bg").addEventListener("click", e => {
+  const t = e.target;
+  if(t.id==="bg") closeSheet();
+  const del=t.closest("[data-del]"); if(del){ cart.splice(+del.dataset.del,1); updCart(); renderSheet(); }
+  const d=t.closest("[data-d]"); if(d){ st.date=+d.dataset.d; renderSheet(); }
+  const tm=t.closest("[data-t]"); if(tm){ st.time=+tm.dataset.t; renderSheet(); }
+});
+function openSheet(){ $("form").style.display="block"; $("done").classList.remove("on"); renderSheet(); $("bg").classList.add("on"); }
+function closeSheet(){ $("bg").classList.remove("on"); }
+$("cartBtn").onclick = openSheet; $("close").onclick = closeSheet; $("close2").onclick = closeSheet;
+$("again").onclick = () => { cart=[]; st.o=new Set(); updCart(); renderCalc(); closeSheet(); resetStains(); window.scrollTo(0,0); };
+
+$("send").onclick = () => {
+  const nm=$("nm").value.trim(), ph=$("ph").value.trim(), ad=$("ad").value.trim();
+  if(!cart.length) return $("err").textContent="Добавьте хотя бы один предмет мебели.";
+  if(!nm||ph.replace(/\D/g,"").length<10||!ad) return $("err").textContent="Укажите имя, телефон (10 цифр и больше) и адрес.";
+  $("err").textContent="";
+  const total=cart.reduce((a,c)=>a+c.price,0), min=cart.reduce((a,c)=>a+c.min,0), d=DAYS[st.date];
+  const msg = ["Здравствуйте! Заявка на выездную химчистку:","",
+    ...cart.map((c,i)=>`${i+1}. ${c.title} [${c.names.join(", ")||"базовая чистка"}] — ${fmt(c.price)}`),"",
+    `Итого: ${fmt(total)} (≈ ${dur(min)})`,"Оплата после результата: Kaspi QR / Kaspi Red",
+    `Имя: ${nm}`,`Телефон: ${ph}`,`Адрес: ${ad}`,`Выезд: ${localIso(d.d)}, ${TIMES[st.time]}`,
+    $("cm").value.trim()?`Комментарий: ${$("cm").value.trim()}`:""].filter((x,i,a)=>x!==""||a[i-1]!=="").join("\n");
+  $("receipt").innerHTML = `<div class="line"><span>Предварительный чек</span><b>${fmt(total)}</b></div><div class="sub" style="padding-top:8px">${d.top}, ${TIMES[st.time]}<br>${ad}</div>`;
+  $("form").style.display="none"; $("done").classList.add("on");
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+};
+
+/* стирание пятен */
+const cv=$("cv"), cx=cv.getContext("2d"), W=cv.width, H=cv.height;
+let total0=1, moves=0;
+function resetStains(){
+  cx.globalCompositeOperation="source-over"; cx.clearRect(0,0,W,H);
+  const spots=[[170,250,70,44,"#6b3f1e"],[470,240,52,52,"#a8743c"],[320,230,60,22,"#2f56d6"],[110,160,26,20,"#7b4a24"],[540,150,30,24,"#5e3a1f"]];
+  spots.forEach(([x,y,rx,ry,c])=>{cx.fillStyle=c;cx.globalAlpha=.85;cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,7);cx.fill();});
+  cx.globalAlpha=.5;cx.fillStyle="#3a2a1a";for(let i=0;i<40;i++){cx.beginPath();cx.arc(120+Math.random()*400,110+Math.random()*180,2+Math.random()*3,0,7);cx.fill();}
+  cx.globalAlpha=1;
+  total0=count(); setPg(0);
+}
+function count(){ const d=cx.getImageData(0,0,W,H).data; let n=0; for(let i=3;i<d.length;i+=16) if(d[i]>40) n++; return n||1; }
+function setPg(p){ p=Math.min(100,Math.round(p)); $("pg").style.width=p+"%"; $("pgt").textContent=p+"%"; }
+let down=false;
+function wipe(e){
+  const r=cv.getBoundingClientRect(), x=(e.clientX-r.left)*W/r.width, y=(e.clientY-r.top)*H/r.height;
+  cx.globalCompositeOperation="destination-out"; cx.beginPath(); cx.arc(x,y,26,0,7); cx.fill();
+  if(++moves%6===0) setPg(100*(1-count()/total0)*1.04);
+}
+cv.addEventListener("pointerdown",e=>{down=true;cv.setPointerCapture(e.pointerId);wipe(e)});
+cv.addEventListener("pointermove",e=>{if(down)wipe(e)});
+cv.addEventListener("pointerup",()=>{down=false;setPg(100*(1-count()/total0)*1.04)});
+
+renderKinds(); renderCalc(); updCart(); resetStains();
+</script>
+</body>
+</html>
